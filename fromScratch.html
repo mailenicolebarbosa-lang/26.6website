@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Current Tunes</title>
+      <link rel="stylesheet" href="css/myStyles.css">
+</head>
+<body>
+  <h2 id="top">Maile's Current Tunes</h2>
+  <a href="#Tableau"> Tableau Graph</a>
+  <a href="#Game"> Go to Game</a>
+
+  <h2 class="bluetext"> Favorite Country Hits</h2>
+  <ul> 
+    <li> Starting Over </li>
+    <li> 865</li>
+    <li> Traveller </li>
+    <li> 7 summers </li>
+  </ul>
+
+  <h2 class="bluetext"> Favorite Oldies Hits</h2>
+  <ul>
+    <li> I Will </li>
+    <li> God Only Knows</li>
+    <li> Hotel California </li>
+    <li> The Longest Time </li>
+  </ul>
+  <br>
+<img src="assets/img/blurry.JPG" alt="Maile" width="300">
+  <br>
+<h2 class="bluetext"> Favorite Reggae Hits </h2>
+    <ul>
+      <li> Honey Baby </li>
+      <li> Shoot Down </li>
+      <li> Let's Do It Again </li>
+      <li> Is This Love </li>
+    </ul>
+
+    <h2 class="bluetext"> Favorite Pop Hits </h2>
+    <ul> 
+      <li> That Should Be Me </li>
+      <li> Eenie Meenie </li>
+      <li> Lover Boy </li>
+      <li> Lonely</li>
+    </ul>
+<br> 
+<br> 
+<h2 class="bluetext"> Currently On Repeat </h2>
+<iframe 
+width="560" 
+height="315" 
+src="https://www.youtube.com/embed/4LwpkeyKqz8?si=JRfm7pqA19HesUNP" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 
+allowfullscreen>
+</iframe>
+    <br>
+    <br> 
+
+     <h2 class="bluetext" id="Tableau">Tableau Graph</h2>
+<div style="display:flex; justify-content:center;">
+  <iframe
+    src="https://public.tableau.com/views/Book1_17768798371720/Sheet2?:showVizHome=no&:embed=true"
+    width="100%"
+    height="600"
+    style="max-width:900px; border:none;">
+  </iframe>
+</div>
+<br>
+
+<h2 class="bluetext" id="Game">Game</h2>
+  <h2>🎵 Guess the Song</h2>
+  <p id="emoji">🎤🌧️</p>
+  <p id="hint">Hint: Pop song about dancing in the rain</p>
+
+  <input type="text" id="guessInput" placeholder="Enter song name">
+  <button onclick="checkGuess()">Submit</button>
+
+  <p id="result"></p>
+  <p id="score">Score: 0</p>
+
+  <button onclick="nextSong()">Next Song</button>
+</div>
+     <br>
+     <br>
+  
+  <script>
+const songs = [
+  {
+    emoji: "🎤🌧️",
+    hint: "Pop song about dancing in the rain",
+    answer: "umbrella"
+  },
+  {
+    emoji: "🚗💨🎶",
+    hint: "Olivia Rodrigo",
+    answer: "drivers license"
+  },
+  {
+    emoji: "🕺🪩✨",
+    hint: "Famous disco dance song",
+    answer: "stayin alive"
+  },
+  {
+    emoji: "🔥❤️",
+    hint: "Alicia Keys song about love in New York",
+    answer: "empire state of mind"
+  }
+];
+
+let currentSong = 0;
+let score = 0;
+
+function loadSong() {
+  document.getElementById("emoji").textContent = songs[currentSong].emoji;
+  document.getElementById("hint").textContent = "Hint: " + songs[currentSong].hint;
+  document.getElementById("guessInput").value = "";
+  document.getElementById("result").textContent = "";
+}
+
+function checkGuess() {
+  const guess = document.getElementById("guessInput").value.toLowerCase();
+  const answer = songs[currentSong].answer;
+
+  if (guess === answer) {
+    document.getElementById("result").textContent = "✅ Correct!";
+    score++;
+  } else {
+    document.getElementById("result").textContent = "❌ Try again!";
+  }
+
+  document.getElementById("score").textContent = "Score: " + score;
+}
+
+function nextSong() {
+  currentSong = (currentSong + 1) % songs.length;
+  loadSong();
+}
+
+// load first song when page opens
+loadSong();
+</script>  
+
+   <a href="index.html"> My Professional Resume </a>
+<br>
+
+
+    <a href="#top">Back to Top</a>
+
+
+</body>
+</html>
